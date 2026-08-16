@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Raj Srivastava — Passionate Full-Stack Web Developer, Java & Python Developer, and AI/ML enthusiast. MCA student at SMS Varanasi." />
+  <meta name="author" content="Raj Srivastava" />
+  
+  <!-- OpenGraph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Raj Srivastava | Full-Stack Developer & AI/ML Enthusiast" />
+  <meta property="og:description" content="Crafting modern, creative, and interactive web experiences with smooth animations and strong UI/UX. MCA student at SMS Varanasi." />
+  
+  <title>Raj Srivastava | Full-Stack Developer & AI/ML Enthusiast</title>
+
+  <!-- Google Fonts: Michroma, Rajdhani, Share Tech Mono (Industrial Neo-Cyber) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Cinematic Entry Splash Gate (Guarantees Unmuted Video Sound in all Browsers) -->
+  <div id="entrySplash" class="entry-splash">
+    <div class="entry-splash-bg">
+      <div class="entry-glow-ring"></div>
+    </div>
+
+    <div class="entry-splash-content">
+      <!-- Animated Status Badge -->
+      <div class="entry-status-badge">
+        <span class="pulse-dot"></span>
+        <span id="splashStatusText">INITIALIZING AUDIO KERNEL...</span>
+      </div>
+
+      <div class="entry-brand">RAJ</div>
+      <div class="entry-tagline">Spatial Full-Stack Portfolio</div>
+
+      <!-- Animated Audio Waveform Visualizer -->
+      <div class="audio-wave-visualizer" aria-hidden="true">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+      </div>
+
+      <!-- Animated Loading Progress Bar -->
+      <div class="entry-progress-wrap">
+        <div class="entry-progress-bar">
+          <div class="entry-progress-fill" id="splashProgressFill"></div>
+        </div>
+        <div class="entry-progress-row">
+          <span class="entry-counter-label">SYSTEM_CALIBRATION</span>
+          <span class="entry-counter-val" id="splashCounterVal">0%</span>
+        </div>
+      </div>
+
+      <!-- Enter Action Button -->
+      <button type="button" id="enterSiteBtn" class="btn-enter-experience">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Enter into Raj's World</span>
+      </button>
+
+      <div class="entry-hint">Click anywhere to enter experience</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Fullscreen Cinematic Background Video -->
+  <div class="bg-video-container" aria-hidden="true">
+    <video 
+      id="heroVideo"
+      class="bg-video-element" 
+      playsinline 
+      preload="metadata"
+      poster="https://lh3.googleusercontent.com/aida-public/AB6AXuAfdvZQoRyYA9gSMJ0SHkmH2IlGOd9SMQD65l3zjwlXg9zcUYyv8rp-iwI_2w6E6ps2mkuwfIpAdKJBS5wjZROnVY7PpgLhcfmkhbPQ0G82DMY5UZyNB_aU3HEr8w4eNtry0Ug-y5edOKx1Ve2cc9yRESa6dsy48wpOwFTrwe9_SZcOIzgIyp7kt0Agizqvom9p0sbvxTS5Lb_fF1es6LpZAaX0uRGIn3MreZtodgDZQDwnga1xPONB3g"
+    >
+      <source src="profile.mp4" type="video/mp4" />
+      <source src="video.mp4" type="video/mp4" />
+      <source src="portrait.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-video-overlay"></div>
+    <div class="bg-video-gradient"></div>
+  </div>
+
+  <!-- Ambient Texture & Glow Overlays -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="glow-ambient glow-cyan hero-atmosphere-1" aria-hidden="true"></div>
+  <div class="glow-ambient glow-violet hero-atmosphere-2" aria-hidden="true"></div>
+
+  <!-- BEGIN: Sticky Glass Navigation -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Main Navigation">
+      <div class="container navbar-inner">
+        <!-- Brand Logo -->
+        <a href="#home" class="nav-brand" aria-label="RAJ Home">
+          <span>RAJ</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Terminal Quick Action CTA -->
+        <a href="#contact" class="nav-cta">
+          <span>Let's Connect</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </header>
+  <!-- END: Navigation -->
+
+  <!-- BEGIN: Hero Section -->
+  <main id="home" class="hero-section">
+    <div class="container hero-content">
+      
+      <!-- Symmetrical HUD Status & Audio Bar -->
+      <div class="hero-hud-bar reveal">
+        <div class="hud-pill glass-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="15" height="15">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>FULL-STACK &amp; AI DEVELOPER</span>
+        </div>
+
+        <!-- Video Play / Pause Toggle -->
+        <button type="button" id="audioToggleBtn" class="audio-toggle-badge" aria-label="Play or Pause Video">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Play Video</span>
+        </button>
+
+        <div class="hud-pill glass-panel">
+          <span class="hud-accent">MCA</span>
+          <span>@ SMS VARANASI</span>
+        </div>
+      </div>
+
+      <!-- Hero Typography Hierarchy -->
+      <span class="hero-greeting reveal delay-1">HELLO, I'M RAJ SRIVASTAVA</span>
+      
+      <h1 class="hero-title reveal delay-2">
+        <span class="title-white">Full-Stack &amp;</span>
+        <span class="title-gradient">AI Developer</span>
+      </h1>
+
+      <p class="hero-tagline reveal delay-3">
+        Building modern, creative &amp; interactive web experiences with smooth animations and strong UI/UX.
+      </p>
+
+      <p class="hero-bio reveal delay-3">
+        Passionate MCA Student at SMS Varanasi &bull; Java, Python, React &amp; Full-Stack Architect &bull; Transforming creative ideas into functional, high-performance digital products.
+      </p>
+
+      <!-- Magnetic Glass CTA Buttons -->
+      <div class="hero-actions reveal delay-4">
+        <a href="#contact" class="btn-primary magnetic-target">
+          <span>Let's Connect</span>
+        </a>
+        <a href="#projects" class="btn-secondary magnetic-target">
+          <span>Explore HackNFact &amp; Work</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+  <!-- END: Hero Section -->
+
+  <!-- BEGIN: About & Interactive Terminal Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">About &amp; Philosophy</span>
+        <h2 class="section-title">Turning Creative Ideas into Functional Products</h2>
+        <p class="section-desc">Passionate Full-Stack Web Developer, Java &amp; Python Engineer, and AI/ML Enthusiast.</p>
+      </div>
+
+      <div class="about-grid">
+        <!-- About Narrative Card -->
+        <div class="glass-card about-text-card reveal delay-1">
+          <h3 class="about-heading">Crafting Next-Gen Interactive Web Experiences</h3>
+          <p class="about-p">
+            I am <strong>Raj Srivastava</strong>, a passionate Full-Stack Web Developer, Java &amp; Python Developer, and AI/ML enthusiast currently pursuing my MCA at <strong>SMS Varanasi</strong> (School of Management Sciences).
+          </p>
+          <p class="about-p">
+            I love building modern, creative, and interactive websites with <strong>smooth animations, strong UI/UX, and engaging user experiences</strong>. Over the years, I have worked across a comprehensive technology stack including <em>HTML, CSS, JavaScript, Bootstrap, React, PHP, Java, Python, C#, ASP.NET MVC, MongoDB, and SQL</em>.
+          </p>
+          <p class="about-p">
+            Beyond development, I am deeply passionate about <strong>AI/ML exploration, UI design, gaming, content creation, video editing, and social media storytelling</strong>. I constantly focus on learning emerging technologies and engineering visually impressive digital products.
+          </p>
+
+          <div class="about-metrics">
+            <div class="about-metric-box">
+              <div class="about-metric-val">MCA</div>
+              <div class="about-metric-lbl">SMS Varanasi</div>
+            </div>
+            <div class="about-metric-box">
+              <div class="about-metric-val">10+</div>
+              <div class="about-metric-lbl">Tech Stacks</div>
+            </div>
+            <div class="about-metric-box">
+              <div class="about-metric-val">60FPS</div>
+              <div class="about-metric-lbl">Smooth UI/UX</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Simulator -->
+        <div class="terminal-window reveal delay-2">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">raj-terminal ~ zsh</span>
+            <span class="terminal-status">LIVE KERNEL</span>
+          </div>
+
+          <div class="terminal-body" id="terminalBody">
+            <div class="term-output">
+              RAJ OS [Spatial Horizon Kernel v4.2.0]<br />
+              Developer: <span class="cyan">Raj Srivastava (MCA @ SMS Varanasi)</span><br />
+              Type <span class="cyan">'help'</span> or click the quick action chips below.
+            </div>
+            <div class="term-line">
+              <span class="term-prompt">raj@sms-varanasi:~$</span>
+              <span class="term-cmd">whoami</span>
+            </div>
+            <div class="term-output">
+              <span class="highlight">Raj Srivastava</span> — Full-Stack Web Developer &bull; Java &amp; Python Developer &bull; AI/ML Enthusiast &bull; MCA @ SMS Varanasi
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="term-quick-btns">
+            <button type="button" class="term-chip" data-cmd="help">$ help</button>
+            <button type="button" class="term-chip" data-cmd="about">$ about</button>
+            <button type="button" class="term-chip" data-cmd="skills">$ skills</button>
+            <button type="button" class="term-chip" data-cmd="projects">$ projects</button>
+            <button type="button" class="term-chip" data-cmd="interests">$ interests</button>
+            <button type="button" class="term-chip" data-cmd="contact">$ contact</button>
+            <button type="button" class="term-chip" data-cmd="clear">$ clear</button>
+          </div>
+
+          <!-- Live Input Bar -->
+          <div class="terminal-header" style="border-top: 1px solid rgba(255,255,255,0.06); border-bottom: none; padding: 10px 18px;">
+            <div class="term-input-line" style="margin: 0; width: 100%;">
+              <span class="term-prompt">raj@sms-varanasi:~$</span>
+              <input type="text" id="termInput" class="term-input" placeholder="Type a command (e.g. skills, projects, interests)..." autocomplete="off" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: About Section -->
+
+  <!-- BEGIN: Skills & Architecture Grid -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Tech Stack &amp; Skills</span>
+        <h2 class="section-title">Technical Expertise &amp; Tooling</h2>
+        <p class="section-desc">Extensive hands-on experience spanning frontend, backend, databases, and AI/ML ecosystems.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Skill Card 1: Frontend & UI/UX -->
+        <div class="glass-card skill-card reveal delay-1">
+          <div class="skill-card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="skill-card-title">Frontend &amp; UI/UX</h3>
+          <p class="skill-card-desc">
+            Crafting responsive, visually engaging web interfaces with smooth animations, high-framerate interactions, and intuitive user journeys.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS3</span>
+            <span class="skill-pill">JavaScript (ES6+)</span>
+            <span class="skill-pill">React.js</span>
+            <span class="skill-pill">Bootstrap</span>
+            <span class="skill-pill">UI/UX Design</span>
+            <span class="skill-pill">Smooth Animations</span>
+          </div>
+        </div>
+
+        <!-- Skill Card 2: Backend & Languages -->
+        <div class="glass-card skill-card reveal delay-2">
+          <div class="skill-card-icon violet">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 class="skill-card-title">Backend &amp; Languages</h3>
+          <p class="skill-card-desc">
+            Building robust server architectures, business logic, REST APIs, and multi-paradigm applications with object-oriented and MVC patterns.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">C#</span>
+            <span class="skill-pill">ASP.NET MVC</span>
+            <span class="skill-pill">PHP</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">REST APIs</span>
+          </div>
+        </div>
+
+        <!-- Skill Card 3: Databases & Storage -->
+        <div class="glass-card skill-card reveal delay-3">
+          <div class="skill-card-icon emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card-title">Databases &amp; Architecture</h3>
+          <p class="skill-card-desc">
+            Structuring scalable relational and document datastores, writing optimized queries, and maintaining data integrity and security.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">SQL / MySQL</span>
+            <span class="skill-pill">MS SQL Server</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Database Schema</span>
+            <span class="skill-pill">Query Optimization</span>
+          </div>
+        </div>
+
+        <!-- Skill Card 4: AI/ML & Creative Tech -->
+        <div class="glass-card skill-card reveal delay-4">
+          <div class="skill-card-icon amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="skill-card-title">AI/ML &amp; Creative Tech</h3>
+          <p class="skill-card-desc">
+            Exploring artificial intelligence and machine learning models alongside digital media production, video editing, and tech storytelling.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-pill">AI/ML Fundamentals</span>
+            <span class="skill-pill">Python ML Libraries</span>
+            <span class="skill-pill">Video Editing</span>
+            <span class="skill-pill">Content Creation</span>
+            <span class="skill-pill">Gaming &amp; Graphics</span>
+            <span class="skill-pill">Social Media Tech</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Skills Section -->
+
+  <!-- BEGIN: Featured Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Featured Projects</span>
+        <h2 class="section-title">Selected Key Works</h2>
+        <p class="section-desc">Featuring HackNFact and innovative web development solutions built with modern technology stacks.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="projects-filter-bar reveal delay-1">
+        <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+        <button type="button" class="filter-btn" data-filter="ai-cloud">AI &amp; Data</button>
+        <button type="button" class="filter-btn" data-filter="systems">Web &amp; Creative</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid">
+        
+        <!-- Project 1: HackNFact (Key Project) -->
+        <article class="project-card reveal delay-1" data-category="fullstack">
+          <div class="project-preview">
+            <svg width="100%" height="100%" viewBox="0 0 400 240" fill="none" class="project-img-placeholder" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" fill="#080718"></rect>
+              <circle cx="200" cy="120" r="85" fill="url(#p1-glow)" opacity="0.5"></circle>
+              <!-- HackNFact Graphic Elements -->
+              <rect x="60" y="50" width="280" height="140" rx="12" fill="#0d0b24" stroke="#00f0ff" stroke-width="1.5"></rect>
+              <path d="M60 90h280" stroke="rgba(0,240,255,0.2)" stroke-width="1"></path>
+              <circle cx="80" cy="70" r="4" fill="#ff5f56"></circle>
+              <circle cx="95" cy="70" r="4" fill="#ffbd2e"></circle>
+              <circle cx="110" cy="70" r="4" fill="#27c93f"></circle>
+              <!-- Code & Fact Icons -->
+              <text x="140" y="74" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="13" font-weight="bold">HACK_N_FACT // PLATFORM</text>
+              <rect x="80" y="110" width="105" height="60" rx="6" fill="rgba(0,240,255,0.08)" stroke="rgba(0,240,255,0.3)"></rect>
+              <text x="92" y="132" fill="#fff" font-family="'Rajdhani', sans-serif" font-size="12" font-weight="bold">TECH HACKS</text>
+              <text x="92" y="152" fill="#94a3b8" font-family="'Rajdhani', sans-serif" font-size="11">Curated Insights</text>
+              <rect x="215" y="110" width="105" height="60" rx="6" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.3)"></rect>
+              <text x="227" y="132" fill="#c084fc" font-family="'Rajdhani', sans-serif" font-size="12" font-weight="bold">VERIFIED FACTS</text>
+              <text x="227" y="152" fill="#94a3b8" font-family="'Rajdhani', sans-serif" font-size="11">Knowledge Base</text>
+              <defs>
+                <radialGradient id="p1-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 120) scale(110)">
+                  <stop stop-color="#00f0ff" stop-opacity="0.6"></stop>
+                  <stop offset="1" stop-color="#080718" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+            <span class="project-badge-overlay">Flagship Platform</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-header-row">
+              <span class="project-category">Sharing Platform</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3 class="project-title">HackNFact</h3>
+            <p class="project-desc">
+              A comprehensive web platform for discovering, exploring, and sharing curated tech hacks, coding tricks, and fascinating knowledge facts with an engaging community UI.
+            </p>
+            <div class="project-tech-stack">
+              <span class="tech-tag">React.js</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">PHP / Node.js</span>
+              <span class="tech-tag">MongoDB / SQL</span>
+            </div>
+            <div class="project-links">
+              <a href="#contact" class="project-link-btn">
+                <span>Explore HackNFact</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener" class="project-link-btn" style="color: var(--text-muted); margin-left: auto;">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Neural AI/ML Explorer -->
+        <article class="project-card reveal delay-2" data-category="ai-cloud">
+          <div class="project-preview">
+            <svg width="100%" height="100%" viewBox="0 0 400 240" fill="none" class="project-img-placeholder" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" fill="#080b18"></rect>
+              <circle cx="200" cy="120" r="75" fill="url(#p2-glow)" opacity="0.5"></circle>
+              <!-- Neural Mesh -->
+              <circle cx="130" cy="90" r="14" fill="#0d1424" stroke="#00f0ff" stroke-width="2"></circle>
+              <circle cx="130" cy="150" r="14" fill="#0d1424" stroke="#00f0ff" stroke-width="2"></circle>
+              <circle cx="200" cy="70" r="16" fill="#0d1424" stroke="#818cf8" stroke-width="2"></circle>
+              <circle cx="200" cy="120" r="16" fill="#0d1424" stroke="#818cf8" stroke-width="2"></circle>
+              <circle cx="200" cy="170" r="16" fill="#0d1424" stroke="#818cf8" stroke-width="2"></circle>
+              <circle cx="270" cy="120" r="18" fill="#0d1424" stroke="#a855f7" stroke-width="2"></circle>
+              <line x1="144" y1="90" x2="184" y2="70" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3 3"></line>
+              <line x1="144" y1="90" x2="184" y2="120" stroke="#00f0ff" stroke-width="1.5"></line>
+              <line x1="144" y1="150" x2="184" y2="120" stroke="#00f0ff" stroke-width="1.5"></line>
+              <line x1="144" y1="150" x2="184" y2="170" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3 3"></line>
+              <line x1="216" y1="70" x2="252" y2="120" stroke="#818cf8" stroke-width="1.5"></line>
+              <line x1="216" y1="120" x2="252" y2="120" stroke="#818cf8" stroke-width="2"></line>
+              <line x1="216" y1="170" x2="252" y2="120" stroke="#818cf8" stroke-width="1.5"></line>
+              <defs>
+                <radialGradient id="p2-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 120) scale(100)">
+                  <stop stop-color="#818cf8" stop-opacity="0.6"></stop>
+                  <stop offset="1" stop-color="#080b18" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+            <span class="project-badge-overlay">AI &amp; ML</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-header-row">
+              <span class="project-category">Machine Learning</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3 class="project-title">Neural ML Insight Engine</h3>
+            <p class="project-desc">
+              Python and AI/ML project focused on predictive analytics, dataset exploration, pattern classification, and data visualization.
+            </p>
+            <div class="project-tech-stack">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">AI/ML</span>
+              <span class="tech-tag">Pandas / NumPy</span>
+              <span class="tech-tag">Scikit-Learn</span>
+            </div>
+            <div class="project-links">
+              <a href="#contact" class="project-link-btn">
+                <span>View Models</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener" class="project-link-btn" style="color: var(--text-muted); margin-left: auto;">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Enterprise MVC & Java Portal -->
+        <article class="project-card reveal delay-3" data-category="fullstack">
+          <div class="project-preview">
+            <svg width="100%" height="100%" viewBox="0 0 400 240" fill="none" class="project-img-placeholder" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" fill="#080718"></rect>
+              <circle cx="200" cy="120" r="70" fill="url(#p3-glow)" opacity="0.4"></circle>
+              <!-- MVC Database Flow Diagram -->
+              <rect x="70" y="60" width="80" height="110" rx="8" fill="#0f0c26" stroke="#a855f7" stroke-width="1.5"></rect>
+              <rect x="250" y="60" width="80" height="110" rx="8" fill="#0f0c26" stroke="#00f0ff" stroke-width="1.5"></rect>
+              <path d="M150 95 H250 M150 135 H250" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 4"></path>
+              <circle cx="200" cy="95" r="6" fill="#00f0ff"></circle>
+              <circle cx="200" cy="135" r="6" fill="#a855f7"></circle>
+              <text x="85" y="115" fill="#a855f7" font-family="'Share Tech Mono', monospace" font-size="11">C# / MVC</text>
+              <text x="265" y="115" fill="#00f0ff" font-family="'Share Tech Mono', monospace" font-size="11">SQL / DB</text>
+              <defs>
+                <radialGradient id="p3-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 120) scale(100)">
+                  <stop stop-color="#a855f7" stop-opacity="0.6"></stop>
+                  <stop offset="1" stop-color="#080718" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+            <span class="project-badge-overlay">ASP.NET / Java</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-header-row">
+              <span class="project-category">Enterprise Architecture</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3 class="project-title">Enterprise MVC Web Portal</h3>
+            <p class="project-desc">
+              High-security full-stack web application developed with C#, ASP.NET MVC, Java backend logic, and relational SQL database management.
+            </p>
+            <div class="project-tech-stack">
+              <span class="tech-tag">C#</span>
+              <span class="tech-tag">ASP.NET MVC</span>
+              <span class="tech-tag">Java</span>
+              <span class="tech-tag">SQL Server</span>
+            </div>
+            <div class="project-links">
+              <a href="#contact" class="project-link-btn">
+                <span>View Architecture</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener" class="project-link-btn" style="color: var(--text-muted); margin-left: auto;">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Interactive Smooth Web Experience -->
+        <article class="project-card reveal delay-4" data-category="systems">
+          <div class="project-preview">
+            <svg width="100%" height="100%" viewBox="0 0 400 240" fill="none" class="project-img-placeholder" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="240" fill="#080718"></rect>
+              <circle cx="200" cy="120" r="70" fill="url(#p4-glow)" opacity="0.4"></circle>
+              <!-- UI Component Grid Graphic -->
+              <rect x="70" y="50" width="120" height="60" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.15)"></rect>
+              <rect x="210" y="50" width="120" height="60" rx="8" fill="rgba(0,240,255,0.1)" stroke="#00f0ff"></rect>
+              <rect x="70" y="130" width="260" height="65" rx="8" fill="rgba(168,85,247,0.08)" stroke="#a855f7"></rect>
+              <text x="90" y="85" fill="#fff" font-family="'Rajdhani', sans-serif" font-size="12" font-weight="bold">60FPS MOTION</text>
+              <text x="230" y="85" fill="#00f0ff" font-family="'Rajdhani', sans-serif" font-size="12" font-weight="bold">SPATIAL UI/UX</text>
+              <text x="90" y="165" fill="#c084fc" font-family="'Rajdhani', sans-serif" font-size="12" font-weight="bold">CREATIVE DIGITAL SYSTEM</text>
+              <defs>
+                <radialGradient id="p4-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 120) scale(100)">
+                  <stop stop-color="#00f0ff" stop-opacity="0.6"></stop>
+                  <stop offset="1" stop-color="#080718" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+            <span class="project-badge-overlay">Creative Web</span>
+          </div>
+
+          <div class="project-info">
+            <div class="project-header-row">
+              <span class="project-category">Creative Engineering</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3 class="project-title">Interactive Motion Web Experience</h3>
+            <p class="project-desc">
+              High-performance web portfolio featuring GPU-accelerated spatial animations, custom cursor physics, and responsive glassmorphism.
+            </p>
+            <div class="project-tech-stack">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">UI/UX Design</span>
+            </div>
+            <div class="project-links">
+              <a href="#contact" class="project-link-btn">
+                <span>View Features</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener" class="project-link-btn" style="color: var(--text-muted); margin-left: auto;">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- END: Projects Section -->
+
+  <!-- BEGIN: Experience & Academic Journey Section -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Education &amp; Experience</span>
+        <h2 class="section-title">Academic &amp; Project Milestones</h2>
+        <p class="section-desc">Continuous growth in full-stack development, software engineering, and AI/ML.</p>
+      </div>
+
+      <div class="timeline-container">
+        
+        <!-- Milestone 1: MCA SMS Varanasi -->
+        <div class="timeline-item reveal delay-1">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Master of Computer Applications (MCA)</h3>
+              <span class="timeline-period">CURRENT</span>
+            </div>
+            <div class="timeline-company">SMS Varanasi (School of Management Sciences) &bull; Varanasi, India</div>
+            <ul class="timeline-points">
+              <li class="timeline-point">Focusing on Advanced Software Engineering, Distributed Architectures, Database Management, and AI/ML fundamentals.</li>
+              <li class="timeline-point">Building real-world academic and production projects with modern full-stack web and application frameworks.</li>
+              <li class="timeline-point">Active in technical workshops, coding challenges, and collaborative software development initiatives.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Milestone 2: HackNFact Founder & Developer -->
+        <div class="timeline-item reveal delay-2">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Founder &amp; Lead Full-Stack Architect</h3>
+              <span class="timeline-period">2023 — PRESENT</span>
+            </div>
+            <div class="timeline-company">HackNFact &bull; Hacks &amp; Facts Sharing Platform</div>
+            <ul class="timeline-points">
+              <li class="timeline-point">Architected and deployed the HackNFact knowledge-sharing portal for discovering life hacks, coding insights, and verified facts.</li>
+              <li class="timeline-point">Designed engaging, responsive UI/UX with smooth transitions, category filters, and database-backed storage.</li>
+              <li class="timeline-point">Created tech and media content to drive audience engagement and digital storytelling.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Milestone 3: Full-Stack & Creative Developer -->
+        <div class="timeline-item reveal delay-3">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <div class="timeline-header">
+              <h3 class="timeline-role">Full-Stack &amp; Creative Developer</h3>
+              <span class="timeline-period">2022 — 2024</span>
+            </div>
+            <div class="timeline-company">Independent &bull; Web &amp; Software Solutions</div>
+            <ul class="timeline-points">
+              <li class="timeline-point">Developed diverse web applications utilizing Java, Python, React, PHP, C#, ASP.NET MVC, MongoDB, and SQL.</li>
+              <li class="timeline-point">Delivered custom creative websites with smooth animations, high-speed performance, and strong user-centric UI/UX.</li>
+              <li class="timeline-point">Produced video content, digital graphics, and UI mockups leveraging video editing and creative tools.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- END: Experience Section -->
+
+  <!-- BEGIN: Contact Section -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Transmission &amp; Contact</span>
+        <h2 class="section-title">Let's Connect &amp; Collaborate</h2>
+        <p class="section-desc">Open for full-stack web development opportunities, software roles, and creative tech collaborations.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <!-- Direct Contact Channels Card -->
+        <div class="glass-card contact-info-card reveal delay-1">
+          <h3 class="contact-info-title">Initiate Contact</h3>
+          <p class="contact-info-desc">
+            Interested in building modern, interactive websites, discussing full-stack development, or collaborating on AI/ML and creative projects? Let's connect!
+          </p>
+
+          <div class="contact-direct-list">
+            <!-- Email Item with 1-Click Copy -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div style="flex: 1;">
+                <span class="contact-label">Electronic Mail</span>
+                <div class="contact-val">rajsrivastava9648@gmail.com</div>
+              </div>
+              <button type="button" class="term-chip" id="copyEmailBtn" title="Copy to clipboard">
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <!-- Location / Institute Item -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Location &amp; Education</span>
+                <div class="contact-val">SMS Varanasi &bull; Varanasi, India</div>
+              </div>
+            </div>
+
+            <!-- Status Item -->
+            <div class="contact-item">
+              <div class="contact-icon-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Status &amp; Availability</span>
+                <div class="contact-val" style="color: #34d399;">Available for Dev Opportunities &amp; Projects</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Profiles -->
+          <div class="social-links-row">
+            <a href="https://github.com" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub Profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn Profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter / X Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Transmission Form -->
+        <div class="glass-card contact-form-card reveal delay-2">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="userName" class="form-label">FULL NAME</label>
+              <input type="text" id="userName" name="name" class="form-control" placeholder="e.g. Alex Morgan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail" class="form-label">EMAIL ADDRESS</label>
+              <input type="email" id="userEmail" name="email" class="form-control" placeholder="alex@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="projectScope" class="form-label">PROJECT SCOPE / INQUIRY</label>
+              <select id="projectScope" name="scope" class="form-control" style="background-color: #100e2b;">
+                <option value="fullstack">Full-Stack Web Development</option>
+                <option value="frontend">Modern UI/UX &amp; Interactive Website</option>
+                <option value="backend">Java / Python / ASP.NET / PHP Backend</option>
+                <option value="aiml">AI / ML Project Collaboration</option>
+                <option value="other">General Networking &amp; Opportunities</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="userMessage" class="form-label">TRANSMISSION MESSAGE</label>
+              <textarea id="userMessage" name="message" class="form-control" placeholder="Share project ideas, opportunities, or questions..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit magnetic-target">
+              <span>Transmit Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END: Contact Section -->
+
+  <!-- Toast Notification -->
+  <div class="toast" id="copyToast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span class="toast-msg">Email copied to clipboard!</span>
+  </div>
+
+  <!-- BEGIN: Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="nav-brand">
+          <span>RAJ</span>
+        </a>
+
+        <div class="footer-status">
+          <span class="status-dot-pulse"></span>
+          <span>OPEN FOR FULL-STACK &amp; AI COLLABORATIONS</span>
+        </div>
+
+        <a href="#home" class="back-to-top-btn" aria-label="Back to top">
+          <span>Top</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Raj Srivastava. Full-Stack Developer &bull; MCA @ SMS Varanasi.</div>
+        <div style="font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dark-orbit);">
+          REACT &bull; JAVA &bull; PYTHON &bull; ASP.NET &bull; MONGODB &bull; SQL &bull; AI/ML
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- END: Footer -->
+
+  <!-- Interactive JavaScript Engine -->
+  <script src="main.js"></script>
+</body>
+</html>
